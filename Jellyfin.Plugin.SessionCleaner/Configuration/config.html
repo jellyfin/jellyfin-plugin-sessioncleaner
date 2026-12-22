@@ -15,8 +15,14 @@
                     </div>
                     <div class="verticalSection verticalSection-extrabottompadding">
                         <div class="inputContainer">
-                            <input is="emby-input" type="text" id="txtCleanDays" label="Days:" />
-                            <div class="fieldDescription">Clean sessions older than the entered days.</div>
+                            <input is="emby-input" type="number" step="any" min="0" id="txtCleanDays" label="Days:" required />
+                            <div class="fieldDescription">Clean sessions older than the entered number of days. Fractions are allowed.</div>
+                        </div>
+                        <div class="checkboxContainer">
+                            <label>
+                                <input is="emby-checkbox" type="checkbox" id="chkDeleteDevices" />
+                                <span>Delete devices older than the entered days</span>
+                            </label>
                         </div>
                     </div>
                     <div>
@@ -37,7 +43,8 @@
         var SessionCleanerConfigurationPage = {
             pluginUniqueId: "EC9E2A74-1311-4A14-B302-158E3D95FD1D",
 
-            txtCleanDays: document.querySelector("#txtCleanDays")
+            txtCleanDays: document.querySelector("#txtCleanDays"),
+            chkDeleteDevices: document.querySelector("#chkDeleteDevices")
         };
 
         window.addEventListener("pageshow", function (_) {
@@ -45,6 +52,7 @@
             console.log('pageshow');
             window.ApiClient.getPluginConfiguration(SessionCleanerConfigurationPage.pluginUniqueId).then(function (config) {
                 SessionCleanerConfigurationPage.txtCleanDays.value = config.Days || "30";
+                SessionCleanerConfigurationPage.chkDeleteDevices.checked = config.DeleteDevices || false;
                 Dashboard.hideLoadingMsg();
             });
         });
@@ -54,7 +62,8 @@
             Dashboard.showLoadingMsg();
 
             window.ApiClient.getPluginConfiguration(SessionCleanerConfigurationPage.pluginUniqueId).then(function (config) {
-                config.Days = SessionCleanerConfigurationPage.txtCleanDays.value;
+                config.Days = Number(SessionCleanerConfigurationPage.txtCleanDays.value);
+                config.DeleteDevices = SessionCleanerConfigurationPage.chkDeleteDevices.checked;
                 window.ApiClient.updatePluginConfiguration(SessionCleanerConfigurationPage.pluginUniqueId, config).then(Dashboard.processPluginConfigurationUpdateResult);
             });
 

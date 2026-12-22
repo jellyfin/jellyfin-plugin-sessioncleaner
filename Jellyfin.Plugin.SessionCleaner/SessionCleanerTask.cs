@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Jellyfin.Data.Queries;
+using Jellyfin.Plugin.SessionCleaner.Configuration;
 using MediaBrowser.Controller.Devices;
 using MediaBrowser.Controller.Session;
 using MediaBrowser.Model.Globalization;
@@ -52,7 +53,7 @@ public class SessionCleanerTask : IScheduledTask, IConfigurableScheduledTask
     public string Key => "CleanOldSessions";
 
     /// <inheritdoc />
-    public string Description => "Removes sessions older then the configured age.";
+    public string Description => "Removes sessions older than the configured age and optionally deletes devices.";
 
     /// <inheritdoc />
     public string Category => _localizationManager.GetLocalizedString("TasksMaintenanceCategory");
@@ -60,8 +61,15 @@ public class SessionCleanerTask : IScheduledTask, IConfigurableScheduledTask
     /// <inheritdoc />
     public async Task ExecuteAsync(IProgress<double> progress, CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(SessionCleanerPlugin.Instance?.Configuration);
-        var expireDays = SessionCleanerPlugin.Instance.Configuration.Days;
+        var configuration = SessionCleanerPlugin.Instance?.Configuration;
+        ArgumentNullException.ThrowIfNull(configuration);
+        await CleanDevicesAsync(configuration).ConfigureAwait(false);
+    }
+
+    internal async Task CleanDevicesAsync(PluginConfiguration configuration)
+    {
+        ArgumentNullException.ThrowIfNull(configuration);
+        var expireDays = configuration.Days;
         var expireDate = DateTime.UtcNow.AddDays(expireDays * -1);
         var deviceResult = _deviceManager.GetDevices(new DeviceQuery());
         var devices = deviceResult?.Items;
@@ -76,6 +84,10 @@ public class SessionCleanerTask : IScheduledTask, IConfigurableScheduledTask
             if (device.DateLastActivity < expireDate)
             {
                 await _sessionManager.Logout(device).ConfigureAwait(false);
+                if (configuration.DeleteDevices)
+                {
+                    await _deviceManager.DeleteDevice(device).ConfigureAwait(false);
+                }
             }
         }
     }

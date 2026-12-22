@@ -10,5 +10,10 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>
     /// Gets or sets the amount of days a device should be kept.
     /// </summary>
-    public int Days { get; set; } = 30;
+    public double Days { get; set; } = 30;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether to delete expired devices.
+    /// </summary>
+    public bool DeleteDevices { get; set; }
 }
