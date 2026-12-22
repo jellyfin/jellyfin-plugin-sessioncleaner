@@ -18,7 +18,7 @@
 
 ## About
 
-This plugin allows automatic cleaning of leftover sessions.
+This plugin automatically cleans up sessions that have been inactive beyond the configured age. Deleting the corresponding devices is an optional setting and is disabled by default.
 
 ## Installation
 

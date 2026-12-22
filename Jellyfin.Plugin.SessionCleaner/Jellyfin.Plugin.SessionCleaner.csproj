@@ -25,6 +25,10 @@
       <EmbeddedResource Include="Configuration\config.html" />
     </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="Jellyfin.Plugin.SessionCleaner.Tests" />
+    </ItemGroup>
+
     <PropertyGroup>
         <CodeAnalysisRuleSet>../jellyfin.ruleset</CodeAnalysisRuleSet>
     </PropertyGroup>

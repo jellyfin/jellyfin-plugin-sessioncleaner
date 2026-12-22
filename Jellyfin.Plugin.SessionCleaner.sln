@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jellyfin.Plugin.SessionCleaner", "Jellyfin.Plugin.SessionCleaner\Jellyfin.Plugin.SessionCleaner.csproj", "{947E8C14-D219-410E-AC63-9A2072916249}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jellyfin.Plugin.SessionCleaner.Tests", "Jellyfin.Plugin.SessionCleaner.Tests\Jellyfin.Plugin.SessionCleaner.Tests.csproj", "{03B74B01-72CA-4D47-9F68-0E2DDC51BA1C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{947E8C14-D219-410E-AC63-9A2072916249}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{947E8C14-D219-410E-AC63-9A2072916249}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{947E8C14-D219-410E-AC63-9A2072916249}.Release|Any CPU.Build.0 = Release|Any CPU
+		{03B74B01-72CA-4D47-9F68-0E2DDC51BA1C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{03B74B01-72CA-4D47-9F68-0E2DDC51BA1C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{03B74B01-72CA-4D47-9F68-0E2DDC51BA1C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{03B74B01-72CA-4D47-9F68-0E2DDC51BA1C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
